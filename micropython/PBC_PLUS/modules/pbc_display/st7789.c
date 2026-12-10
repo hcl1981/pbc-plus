@@ -53,6 +53,7 @@
 
 static int dma_chan = -1;
 static bool initialised = false;
+static bool touched = false;     // something was drawn since st7789_clear_touched()
 
 // ---- Helpers ------------------------------------------------------------
 
@@ -154,7 +155,11 @@ void st7789_init(uint32_t baud_hz) {
 
 // ---- Window setup -------------------------------------------------------
 
+bool st7789_touched(void) { return touched; }
+void st7789_clear_touched(void) { touched = false; }
+
 void st7789_set_window(uint16_t x0, uint16_t y0, uint16_t x1, uint16_t y1) {
+    touched = true;             // every drawing path sets a window first
     uint16_t xs = x0 + X_OFFSET, xe = x1 + X_OFFSET;
     uint16_t ys = y0 + Y_OFFSET, ye = y1 + Y_OFFSET;
     uint8_t buf[4];

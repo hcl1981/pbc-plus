@@ -36,6 +36,12 @@ void st7789_init(uint32_t baud_hz);
 // "user space" (panel offsets are added internally).
 void st7789_set_window(uint16_t x0, uint16_t y0, uint16_t x1, uint16_t y1);
 
+// "Has anything been drawn?" -- set by st7789_set_window(), i.e. by
+// every drawing call; cleared by st7789_clear_touched(). The boot
+// splash uses it to know whether the screen is still its own.
+bool st7789_touched(void);
+void st7789_clear_touched(void);
+
 // Stream `npixels` of a single RGB565 colour to the current window
 // via DMA. Blocks until done.
 void st7789_fill_color(uint16_t color, uint32_t npixels);

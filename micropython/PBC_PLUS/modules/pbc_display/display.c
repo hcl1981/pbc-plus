@@ -31,6 +31,12 @@
 #include "png_decode.h"
 #include "idat_stream.h"
 #include "colors.h"
+#include "pico/platform.h"
+
+// From TinyUSB (class/cdc/cdc_device.h). Its headers are not on the
+// include path of user modules, hence the declaration here:
+// true while a host program has the serial port open (DTR set).
+bool tud_cdc_n_connected(uint8_t itf);
 
 // --------------------------------------------------------------------
 // Display object: stateless wrapper around the C driver.
@@ -45,6 +51,8 @@ static display_obj_t display_singleton = { { &display_type } };
 
 // 75 MHz SPI (clk_sys / 2); datasheet max is 62.5 MHz, checked on the device
 #define PBC_DISPLAY_SPI_HZ 75000000
+
+static bool splash_repl = false;    // "REPL" is on the splash right now
 
 // Boot splash: white "+" on black, ~70% of screen width, balken
 // 1/3 of cross size. Replaces uninitialised LCD RAM noise as soon
@@ -77,6 +85,41 @@ static void draw_boot_splash(void) {
                       cross_y + cross_size - 1);
     st7789_fill_color(COLOR_WHITE,
                       (uint32_t)bar_thickness * cross_size);
+
+    // The screen is the splash's own until someone draws on it.
+    st7789_clear_touched();
+    splash_repl = false;
+}
+
+// "REPL" under the plus while a program on the computer has the serial
+// port open (PBC+ Studio, Thonny, mpremote, a terminal), nothing when
+// it is closed. Only on the untouched boot splash: as soon as a
+// program has drawn anything, the screen is its own and stays so.
+//
+// Runs from MICROPY_INTERNAL_EVENT_HOOK (mpconfigboard.h), i.e. each
+// time MicroPython waits: at the REPL prompt and inside time.sleep().
+// That is VM context on the main core, never in the middle of another
+// drawing call. The common case costs two comparisons.
+void pbc_display_poll(void) {
+    if (st7789_touched() || get_core_num() != 0) {
+        return;
+    }
+    bool repl = tud_cdc_n_connected(0);
+    if (repl == splash_repl) {
+        return;
+    }
+    static const char label[] = "REPL";
+    int w = text18_width(label);
+    int x = (ST7789_WIDTH - w) / 2;
+    int y = ST7789_HEIGHT - 38;
+    if (repl) {
+        draw_text18(label, x, y, COLOR_WHITE, COLOR_BLACK, false);
+    } else {
+        st7789_set_window(x, y, x + w - 1, y + 23);
+        st7789_fill_color(COLOR_BLACK, (uint32_t)w * 24);
+    }
+    st7789_clear_touched();     // our own drawing does not count
+    splash_repl = repl;
 }
 
 // Called once at power-on, before the MicroPython runtime starts

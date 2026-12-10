@@ -39,6 +39,11 @@
 void pbc_display_boot(void);
 #define MICROPY_BOARD_EARLY_INIT()              pbc_display_boot()
 
+// Shows "REPL" on the boot splash while the serial port is open (see
+// pbc_display_poll() in the same file).
+void pbc_display_poll(void);
+#define MICROPY_INTERNAL_EVENT_HOOK             pbc_display_poll()
+
 // A running link (modules/pbc_link) owns the USB port; every soft reset
 // ends it and gives the port back to USB.
 void pbc_link_stop(void);
