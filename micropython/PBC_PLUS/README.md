@@ -122,6 +122,42 @@ turtle's side count too, so a 1-px diagonal line can't be crossed through
 the gap between its pixels. Walls should still be thicker than the
 look-ahead distance. A demo lives in `../beispiele/kollision.py`.
 
+## Link cable: two PicoBoys
+
+`import link` connects two devices over a USB-C cable (D+, D- and GND
+connected, **VBUS not**, the same cable as for PBCemu's link play):
+
+```python
+import link
+link.start()                 # the USB port now carries the link
+while not link.connected():  # the other PicoBoy answers
+    pass
+link.send((x, y))            # number, text, True/False/None or a list of those
+pos = link.get()             # the partner's latest value, None if none yet
+if link.first(): ...         # True on exactly one of the two devices
+link.stop()                  # USB back on
+```
+
+Each side holds one value; a 1 ms timer swaps the two in the background
+about 30 times a second (no fixed roles: whoever knocks first sets the
+pace). `send()` replaces the value, `get()` returns the latest one, so a
+value that is replaced before the next swap is never seen by the partner:
+send states (positions, scores), not single events. A value takes up to
+56 bytes as JSON text; a tuple arrives as a list. `connected()` turns
+False one second after the last swap.
+
+While the link runs there is no USB (no REPL, no `print` to the PC):
+save link programs on the device and start them from the menu. The menu
+stops the link when the program ends, as does every soft reset. A program
+started by hand that ends with the link still running leaves USB off
+until `link.stop()` or the reset button.
+
+Unused, the module costs about 3.5 KB of RAM (line code that has to run
+from RAM, and buffers); no timer runs before `link.start()`. The line
+itself is `modules/pbc_link/usblink.c`, the same code as in PBCemu. Two
+PBConPC windows started with `--link` test it without devices. A game for
+two is in `../beispiele/link_pong.py`.
+
 ## Roadmap
 
 1. [x] Board variant + minimal build (this).

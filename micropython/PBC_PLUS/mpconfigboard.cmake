@@ -24,4 +24,5 @@ set(MICROPY_FROZEN_MANIFEST ${MICROPY_BOARD_DIR}/manifest.py)
 list(APPEND USER_C_MODULES
     ${CMAKE_CURRENT_LIST_DIR}/modules/pbc_display/micropython.cmake
     ${CMAKE_CURRENT_LIST_DIR}/modules/pbc_hw/micropython.cmake
+    ${CMAKE_CURRENT_LIST_DIR}/modules/pbc_link/micropython.cmake
 )

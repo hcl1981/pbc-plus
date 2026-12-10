@@ -38,3 +38,8 @@
 // Python starts (see pbc_display_boot() in modules/pbc_display/display.c).
 void pbc_display_boot(void);
 #define MICROPY_BOARD_EARLY_INIT()              pbc_display_boot()
+
+// A running link (modules/pbc_link) owns the USB port; every soft reset
+// ends it and gives the port back to USB.
+void pbc_link_stop(void);
+#define MICROPY_BOARD_START_SOFT_RESET()        pbc_link_stop()

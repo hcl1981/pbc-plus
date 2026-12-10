@@ -911,6 +911,9 @@ def _run_program(name):
         leds_off()
         rgb_led_off()
         tone_off()
+        # A program that used the link cable: USB back on.
+        import pbc_link
+        pbc_link.stop()
         # Brief pause before the launcher reasserts itself. Without
         # this the menu pops up the instant the program returns,
         # which feels jarring -- the player has no time to register
@@ -980,6 +983,14 @@ Constants:
   BLACK, WHITE, RED, GREEN, BLUE, YELLOW, CYAN,
   MAGENTA, GRAY, ORANGE, PURPLE
   rgb(r,g,b) -> RGB565 int
+
+Link cable, two PicoBoys (separate module, no USB while it runs):
+  import link
+  link.start() / link.stop()
+  link.connected() -> bool           the other PicoBoy answers
+  link.send(value)                   number, text, list (56 bytes at most)
+  link.get()                         the partner's latest value or None
+  link.first() -> bool               True on exactly one of the two
 
 Turtle graphics (separate module):
   import turtle
