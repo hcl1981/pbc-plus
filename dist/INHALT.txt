@@ -17,7 +17,7 @@ i2collection.uf2                             352K  06caddf8420545ef
 jumpnbump.uf2                                1,1M  d8f26ad7455a2dac
 megadrive.uf2                                852K  36c185cdec21915d
 micropolis.uf2                               2,0M  d817994650e66e23
-micropython-PBC_PLUS.uf2                     748K  573b0ff013a9befd
+micropython-PBC_PLUS.uf2                     760K  4efcb81c432280df
 nes.uf2                                      352K  9e9d7acdd70046b7
 noiz2sa.uf2                                  120K  597e5833290d22a1
 pbcemu.uf2                                   4,0M  8cf01fc3e379c32e
