@@ -12,6 +12,7 @@ Gerätewahl und Spieleliste.
 
 DATEI                                     GRÖSSE  SHA256 (Anfang)
 c64.uf2                                      496K  06fb078491b3fd22
+flashnuke.uf2                                 56K  1a5f7bfdad5b8fe5
 gbc.uf2                                      172K  4ab5bf227fae6374
 i2collection.uf2                             352K  06caddf8420545ef
 jumpnbump.uf2                                1,1M  d8f26ad7455a2dac
@@ -28,6 +29,9 @@ sms.uf2                                      224K  35f971fed603c14b
 spout.uf2                                    120K  71881f01a486539b
 stransball2.uf2                              740K  3b9b4dc1f52a9561
 tyrian-komplett.uf2                           19M  9d5cdb694d1605fe
+
+flashnuke.uf2 ist kein Spiel: Es löscht den ganzen Flash-Speicher
+(Firmware, Dateien, ROMs, Spielstände). Danach ist das Gerät leer.
 
 
 doom/ — Firmware, Werkzeuge und Anleitung fuer Doom

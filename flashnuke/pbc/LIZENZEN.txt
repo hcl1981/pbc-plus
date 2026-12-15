@@ -1,0 +1,18 @@
+Buchbibliothek pbc – Herkunft und Lizenzen
+
+pbc.h, pbc_zeichnen.c, pbc_geraet.c, pbc_intern.h, boards/pbc_plus.h
+    Zum Buch "Programmieren in C – PicoBoy Color Plus und Pico SDK".
+    Der Hardware-Teil beruht auf den Treibern der MicroPython-Firmware
+    des PicoBoy Color Plus.
+
+schrift8.h
+    8x8-Schrift "petme128" aus MicroPython (extmod/font_petme128_8x8.h),
+    Copyright (c) 2013, 2014 Damien P. George, MIT-Lizenz (Text in der Datei).
+
+schrift12.h, schrift18.h, schrift24.h
+    Erzeugt aus der Schrift DejaVu Sans. DejaVu-Schriften stehen unter einer
+    freien Lizenz (Bitstream Vera / Arev Fonts License), die Nutzung,
+    Weitergabe und Veränderung erlaubt: https://dejavu-fonts.github.io/License.html
+
+ws2812-PIO-Programm in pbc_geraet.c
+    Aus den pico-examples von Raspberry Pi (BSD-3-Clause).
